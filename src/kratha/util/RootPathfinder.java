@@ -54,7 +54,7 @@ public class RootPathfinder{
             if(a!=null&&a.build!=null&&a.build.block instanceof Root){
               if(!hasPos(done,ax,ay)){
                 float penality=a.build.items.total()>0?4:0;
-                float value=Mathf.dst(ax,ay,tox,toy)+penality);
+                float value=Mathf.dst(ax,ay,tox,toy)+penality;
                 queue.add(new Node(ax,ay,n.x,n.y,value),value);
               }
             }else if(a!=null&&a.build!=null&&a.build==target){

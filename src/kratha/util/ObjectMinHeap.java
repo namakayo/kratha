@@ -29,7 +29,7 @@ public class ObjectMinHeap{
     return remove(0);
   }
   
-  public Object remove(index){
+  public Object remove(int index){
     Node[] nodes=this.nodes;
     Node removed=nodes[index];
     nodes[index]=nodes[--size];
