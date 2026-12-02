@@ -127,7 +127,7 @@ public class ObjectMinHeap{
       if (buffer.length()>0){
         buffer.append(", ");
       }
-      buffer.append(node.value);
+      if(node!=null)buffer.append(node.value);
     }
     return buffer.toString();
   }
