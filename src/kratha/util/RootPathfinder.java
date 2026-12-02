@@ -24,7 +24,7 @@ public class RootPathfinder{
       return new Seq();
     }
     Building target=targetTile.build;
-    Seq queue=new Seq();
+    BinaryHeap queue=new BinaryHeap();
     Seq done=new Seq();
     done.add(new Node(fromx,fromy,fromx,fromy,Mathf.dst(fromx,fromy,tox,toy)));
     while(true){
@@ -67,22 +67,10 @@ public class RootPathfinder{
         notFound=true;
         break;
       }
-      float closest=Float.POSITIVE_INFINITY;
-      int closesti=0;
-      for(int i=0;i<queue.size;i++){
-        if(queue.get(i) instanceof Node n){
-          if(n.val<closest){
-            closest=n.val;
-            closesti=i;
-          }
-        }
-      }
-      if(queue.size>closesti&&queue.get(closesti) instanceof Node priority){
-        queue.remove(closesti);
-        done.add(priority);
-        if(priority.val==0){
-          break;
-        }
+      Node priority=(Node)queue.pop();
+      done.add(priority);
+      if(priority.value==0){
+        break;
       }
       limit++;
     }
@@ -142,14 +130,14 @@ public class RootPathfinder{
     public int y;
     public int px;
     public int py;
-    public float val;
+    public float value;
     public boolean checked=false;
-    public Node(int x,int y,int px,int py,float val){
+    public Node(int x,int y,int px,int py,float value){
       this.x=x;
       this.y=y;
       this.px=px;
       this.py=py;
-      this.val=val;
+      this.value=value;
     }
     public boolean isSource(){
       return x==px&&y==py;
