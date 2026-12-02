@@ -121,7 +121,7 @@ public class ObjectMinHeap{
   }
   
   //only outputs array of the value (as raw array)
-  public String toStrintDebug(){
+  public String toStringDebug(){
     StringBuilder buffer=new StringBuilder();
     for (Node node : nodes){
       if (buffer.length()>0){
