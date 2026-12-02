@@ -24,7 +24,7 @@ public class RootPathfinder{
       return new Seq();
     }
     Building target=targetTile.build;
-    BinaryHeap queue=new BinaryHeap();
+    ObjectMinHeap queue=new ObjectMinHeap();
     Seq done=new Seq();
     done.add(new Node(fromx,fromy,fromx,fromy,Mathf.dst(fromx,fromy,tox,toy)));
     while(true){
@@ -54,10 +54,11 @@ public class RootPathfinder{
             if(a!=null&&a.build!=null&&a.build.block instanceof Root){
               if(!hasPos(done,ax,ay)){
                 float penality=a.build.items.total()>0?4:0;
-                queue.add(new Node(ax,ay,n.x,n.y,Mathf.dst(ax,ay,tox,toy)+penality));
+                float value=Mathf.dst(ax,ay,tox,toy)+penality);
+                queue.add(new Node(ax,ay,n.x,n.y,value),value);
               }
             }else if(a!=null&&a.build!=null&&a.build==target){
-              queue.add(new Node(tox,toy,n.x,n.y,0));
+              queue.add(new Node(ax,ay,n.x,n.y,0),0);
             }
           }
           n.checked=true;
