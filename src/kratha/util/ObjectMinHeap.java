@@ -1,6 +1,6 @@
 package kratha.util;
 
-public ObjectMinHeap{
+public class ObjectMinHeap{
   public int size;
   private Node[] nodes;
   
