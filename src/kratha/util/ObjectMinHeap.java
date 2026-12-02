@@ -18,6 +18,7 @@ public class ObjectMinHeap{
       System.arraycopy(nodes,0,newNodes,0,size);
       nodes=newNodes;
     }
+    node=new Node();
     node.index=size;
     node.value=value;
     node.object=object;
