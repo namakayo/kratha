@@ -120,6 +120,18 @@ public class ObjectMinHeap{
     return leftIndex(index)+1;
   }
   
+  //only outputs array of the value (as raw array)
+  public String toStrintDebug(){
+    StringBuilder buffer=new StringBuilder();
+    for (Node node : nodes){
+      if (buffer.length()>0){
+        buffer.append(", ");
+      }
+      buffer.append(node.value);
+    }
+    return buffer.toString();
+  }
+  
   protected class Node{
     public int index;
     public float value;
