@@ -1,6 +1,5 @@
 package kratha.util;
 
-import arc.util.Log;
 import arc.math.*;
 import arc.math.geom.*;
 import arc.struct.*;
@@ -69,7 +68,6 @@ public class RootPathfinder{
         notFound=true;
         break;
       }
-      Log.info(queue.toStringDebug());
       Node priority=(Node)queue.pop();
       done.add(priority);
       if(priority.value==0){
