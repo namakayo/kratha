@@ -1,5 +1,7 @@
 package kratha.util;
 
+import arc.math.geom.*;
+
 public class KrathaUtil{
   public static final Point2[] d4x2={
     new Point2(2, 0),
