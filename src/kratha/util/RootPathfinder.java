@@ -25,11 +25,13 @@ public class RootPathfinder{
     }
     Building target=targetTile.build;
     ObjectMinHeap queue=new ObjectMinHeap();
-    Seq done=new Seq();
-    done.add(new Node(fromx,fromy,fromx,fromy,Mathf.dst(fromx,fromy,tox,toy)));
+    Seq visited=new Seq();
+    Map<Integer,Node> visited=new HashMap<>();
+    visited.put(Point2.pack(fromx,fromy),new Node(fromx,fromy,fromx,fromy,Mathf.dst(fromx,fromy,tox,toy)));
+    Node lastTrace;
     while(true){
-      for(int i=0;i<done.size;i++){
-        if(done.get(i) instanceof Node n&&!n.checked){
+      for(Node n : visited.values()){
+        if(!n.checked){
           Tile doneTile=world.tile(n.x,n.y);
           if(doneTile==null||doneTile.build==null){
             continue;
@@ -52,7 +54,7 @@ public class RootPathfinder{
             int ay=n.y+gy;
             Tile a=world.tile(ax,ay);
             if(a!=null&&a.build!=null&&a.build.block instanceof Root){
-              if(!hasPos(done,ax,ay)){
+              if(!visited.containsKey(Point2.pack(ax,ay))){
                 float penality=a.build.items.total()>0?4:0;
                 float value=Mathf.dst(ax,ay,tox,toy)+penality;
                 queue.add(new Node(ax,ay,n.x,n.y,value),value);
@@ -69,8 +71,9 @@ public class RootPathfinder{
         break;
       }
       Node priority=(Node)queue.pop();
-      done.add(priority);
+      visited.put(Point2.pack(priority.x,priority.y),priority);
       if(priority.value==0){
+        lastTrace=priority;
         break;
       }
       limit++;
@@ -80,17 +83,14 @@ public class RootPathfinder{
     }
     Seq trace=new Seq();
     limit=0;
-    Node lastTrace=(Node)done.get(done.size-1);
     trace.add(new Point2(lastTrace.x,lastTrace.y));
     while(limit<maxLimit){
-      int lp=findPos(done,lastTrace.px,lastTrace.py);
-      if(lp!=-1&&done.get(lp) instanceof Node n){
-        if(n.isSource()){
-          break;
-        }
-        trace.add(new Point2(n.x,n.y));
-        lastTrace=n;
+      Node n=visited.get(Point2.pack(lastTrace.px,lastTrace.py));
+      if(n.isSource()){
+        break;
       }
+      trace.add(new Point2(n.x,n.y));
+      lastTrace=n;
       limit++;
     }
     return trace;
