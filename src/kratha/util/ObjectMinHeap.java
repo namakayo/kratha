@@ -42,7 +42,6 @@ public class ObjectMinHeap{
         down(index);
       }
     }
-    if(size>0&&index<size)down(index);
     return removed.object;
   }
   
