@@ -28,7 +28,7 @@ public class RootPathfinder{
     ObjectMinHeap queue=new ObjectMinHeap();
     Map<Integer,Node> visited=new HashMap<>();
     visited.put(Point2.pack(fromx,fromy),new Node(fromx,fromy,fromx,fromy,Mathf.dst(fromx,fromy,tox,toy)));
-    Node lastTrace;
+    Node lastTrace=null;
     while(true){
       for(Node n : visited.values()){
         if(!n.checked){
@@ -78,7 +78,7 @@ public class RootPathfinder{
       }
       limit++;
     }
-    if(notFound){
+    if(notFound||lastTrace==null){
       return new Seq();
     }
     Seq trace=new Seq();
