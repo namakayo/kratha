@@ -20,6 +20,7 @@ import mindustry.entities.*;
 import mindustry.type.*;
 import java.util.Random;
 import kratha.graphics.KrathaPal;
+import kratha.util.KrathaUtil;
 
 import static mindustry.Vars.*;
 
@@ -46,7 +47,7 @@ public class BioDrill extends BioBlock {
             }
         }
         //might conflict between mining wall and floor, dont care though:3
-        for(Point2 pos : d4x2){
+        for(Point2 pos : KrathaUtil.d4x2){
             Tile other = tile.nearby(pos);
             if(other==null)continue;
             if(canMineWall(other)){
