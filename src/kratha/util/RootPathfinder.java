@@ -6,6 +6,7 @@ import arc.struct.*;
 import mindustry.world.*;
 import mindustry.gen.*;
 import kratha.world.blocks.terraplasm.*;
+import java.util.*;
 
 import static mindustry.Vars.*;
 
@@ -25,7 +26,6 @@ public class RootPathfinder{
     }
     Building target=targetTile.build;
     ObjectMinHeap queue=new ObjectMinHeap();
-    Seq visited=new Seq();
     Map<Integer,Node> visited=new HashMap<>();
     visited.put(Point2.pack(fromx,fromy),new Node(fromx,fromy,fromx,fromy,Mathf.dst(fromx,fromy,tox,toy)));
     Node lastTrace;
