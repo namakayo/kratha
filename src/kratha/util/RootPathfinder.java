@@ -95,36 +95,6 @@ public class RootPathfinder{
     }
     return trace;
   }
-  protected boolean hasPos(Seq seq,int x,int y){
-    for(int i=0;i<seq.size;i++){
-      if(seq.get(i) instanceof Node n){
-        if(n.x==x&&n.y==y){
-          return true;
-        }
-      }
-    }
-    return false;
-  }
-  protected boolean hasPos2(Seq seq,int x,int y){
-    for(int i=0;i<seq.size;i++){
-      if(seq.get(i) instanceof Point2 n){
-        if(n.x==x&&n.y==y){
-          return true;
-        }
-      }
-    }
-    return false;
-  }
-  protected int findPos(Seq seq,int x,int y){
-    for(int i=0;i<seq.size;i++){
-      if(seq.get(i) instanceof Node n){
-        if(n.x==x&&n.y==y){
-          return i;
-        }
-      }
-    }
-    return -1;
-  }
 
   protected class Node{
     public int x;
