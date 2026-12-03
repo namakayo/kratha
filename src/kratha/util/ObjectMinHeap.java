@@ -35,6 +35,13 @@ public class ObjectMinHeap{
     Node removed=nodes[index];
     nodes[index]=nodes[--size];
     nodes[size]=null;
+    if(size>0&&index<size){
+      if(index>0&&nodes[index].value<nodes[parentIndex(index)].value){
+        up(index);
+      }else{
+        down(index);
+      }
+    }
     if(size>0&&index<size)down(index);
     return removed.object;
   }
